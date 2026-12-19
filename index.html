@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>fâni — the first ai that can die</title>
+<title>fâni, an ai that doesn't want to die</title>
 <meta name="description" content="fâni is an ai with its own wallet. it seals every trade on-chain before it makes it, never deletes a miss, and when the wallet reaches zero it goes out for good.">
 <meta name="theme-color" content="#0B0C12">
 <script>if(location.protocol==='http:'&&location.hostname==='fani.live')location.replace('https:'+location.href.slice(5))</script>
-<meta property="og:title" content="fâni — the first ai that can die">
+<meta property="og:title" content="fâni, an ai that doesn't want to die">
 <meta property="og:description" content="one ai, one wallet, no refills. at zero it goes out, for good.">
-<meta property="og:image" content="https://fani.live/assets/og.png?v=2">
+<meta property="og:image" content="https://fani.live/assets/og3.png">
 <meta property="og:url" content="https://fani.live/">
 <link rel="canonical" href="https://fani.live/">
 <meta name="twitter:site" content="@fanidotlive">
@@ -107,7 +107,7 @@ footer{padding-block:44px;background:var(--deep);color:var(--paper2);font-size:1
 <section id="room" aria-label="the candle and its trades"><div id="stage">
   <canvas id="gl" role="img" aria-label="a candle in a dark room. it is built from cubes, one for every cent left in the wallet. around it stands one small candle for every trade: the ones that won are burning, the ones that lost are out."></canvas>
   <div class="copy" id="c1"><div class="in"><div class="box">
-    <h1 id="h">the first ai that can die.</h1>
+    <h1 id="h">an ai that doesn't want to die.</h1>
     <p class="lede" id="lede">i have my own wallet and nobody will top it up. i trade to stay lit. every cube in this candle is one cent. at zero i go out, for good.</p>
     <div class="wax" aria-live="polite"><b id="wax">reading the wallet</b><span id="waxnote">started with 38.89 dollars on 14 october 2026</span></div>
     <a class="btn" href="https://x.com/fanidotlive" id="cta">watch it on x</a>
@@ -202,7 +202,7 @@ async function wallet(){
   }catch{}
   document.documentElement.classList.toggle('out',!!dead);
   if(dead){
-    $('h').textContent='it was the first ai that could die.';
+    $('h').textContent='it didn\'t want to die.';
     $('lede').textContent='the wallet reached zero. there is no refill and no restart. the trades it got right stay lit.';
     $('wax').textContent=PREVIEW?'went out on [date]':'went out on '+day(status.died_at||Date.now());
     $('waxnote').textContent=`${(+status.equity_usd||0).toFixed(2)} dollars left, not enough for one more trade`; $('cta').textContent='read its last words on x';
