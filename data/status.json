@@ -1,1 +1,1 @@
-{"equity_usd": 6.2, "liquid_sol": 0.014457237, "locked_sol": 0.08921496, "locked_accounts": 59, "death_line": 0, "start_usd": 38.89, "day": 67, "sealed": 65, "hits": 18, "misses": 43, "open_positions": 0, "lit": true, "asleep_since": "2026-10-31", "updated": 1797712796}
+{"equity_usd": 6.21, "distance_to_death": 6.21, "death_line": 0, "start_usd": 38.89, "day": 67, "sealed": 65, "hits": 18, "misses": 43, "open_positions": 0, "lit": true, "updated": 1797713817}
