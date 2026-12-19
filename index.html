@@ -39,7 +39,7 @@ p{margin:0;text-wrap:pretty}
 header{position:absolute;inset:0 0 auto;z-index:3}
 header .in{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-block:24px}
 .logo{font-weight:500;font-size:28px;letter-spacing:-.025em;text-decoration:none}
-.word{display:inline-flex;align-items:baseline}.word .c{position:relative;display:inline-block;width:.238em;height:.87em}.word .c svg{position:absolute;left:0;top:0;width:.238em;height:1em;overflow:visible}
+.logo{display:block;line-height:0}.mark{height:46px;width:auto;display:block}.out .hat{display:none}
 nav{display:flex;gap:22px;font-size:15px}nav a{text-decoration:none;padding-block:10px}
 #room{position:relative;height:270vh;height:270svh}
 #stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:radial-gradient(60% 60% at 68% 55%,#3a2320,#16161D 70%)}
@@ -49,7 +49,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .copy a{pointer-events:auto}
 #stage::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(22,22,29,.88),rgba(22,22,29,.74) 36%,transparent 58%)}.copy{z-index:2}#tip{z-index:3}
 .lede{font-size:clamp(17px,1.5vw,21px);color:var(--paper2);max-width:30em}
-.wax{display:grid;gap:4px;border-left:3px solid var(--core);padding-left:18px}
+.wax{display:grid;gap:4px}
 .wax b{font-weight:500;font-size:clamp(24px,2.4vw,32px);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .wax span{font-size:15px;color:var(--paper2)}
 .btn{display:inline-block;background:var(--paper);color:var(--ground);padding:13px 22px;border-radius:3px;text-decoration:none;font-weight:500}.btn:hover{background:var(--core);color:#16161D}
@@ -95,7 +95,7 @@ footer{padding-block:44px;background:var(--deep);color:var(--paper2);font-size:1
 </head>
 <body>
 <header><div class="in">
-  <a class="logo" href="#top" aria-label="fâni home"><span class="word">fân<span class="c"><svg viewBox="0 0 238 1000" aria-hidden="true"><path d="M76.7 870 L76.7 350 C 80 338 100 330 131.7 330 C 163 330 183 338 186.7 350 C 191 358 194 368 195 384 C 196 420 195 450 196 482 C 197 504 212 518 213 546 C 214 566 201 578 192 575 C 187 573 186.7 560 186.7 545 L186.7 870 Z" fill="currentColor"/><g transform="rotate(3 131.7 240)"><path d="M131.7 97 C 166 136 186 186 184 236 C 182 284 172 320 160 338 C 152 352 112 352 104 338 C 92 320 81 284 79 236 C 77 186 97 136 131.7 97 Z" fill="#E0603F"/></g></svg></span></span></a>
+  <a class="logo" href="#top" aria-label="fâni home"><svg class="mark" viewBox="2 -92 338 194" role="img" aria-label="fâni"><g fill="none" stroke="currentColor" stroke-width="26"><path d="M70 -39H64A31 31 0 0 0 33 -8V100M4 13H68"/><circle cx="128" cy="50" r="37"/><path d="M165 0V100M211 0V100M211 50A37 37 0 0 1 285 50V100M325 0V100"/></g><circle cx="325" cy="-32" r="16" fill="currentColor"/><path class="hat" transform="translate(78 0)" fill="#E0603F" d="M53 -88 C60 -66 80 -54 78 -32 C76 -15 64 -8 51 -8 C36 -8 24 -18 24 -34 C24 -47 32 -54 37 -64 C40 -57 43 -54 47 -54 C53 -62 55 -74 53 -88Z"/></svg></a>
   <nav><a href="#rules">rules</a><a href="#ledger">ledger</a><a href="verdicts.html">verdicts</a><a href="https://x.com/fanidotlive">@fanidotlive</a></nav>
 </div></header>
 
@@ -186,6 +186,7 @@ async function wallet(){
     const locked=Math.abs(sol-(status.liquid_sol??-1))<1e-5?status.locked_sol||0:0; usd=(sol+locked)*px; chain=true;
     if(status.open_positions>0)usd=Math.max(usd,status.equity_usd||0);
   }catch{}
+  document.documentElement.classList.toggle('out',!!dead);
   if(dead){
     $('h').textContent='it was the first ai that could die.';
     $('lede').textContent='the wallet reached zero. there is no refill and no restart. the trades it got right stay lit.';
