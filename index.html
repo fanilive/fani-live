@@ -260,6 +260,7 @@ function tip(i,x,y){const t=$('tip'); if(i<0){t.style.opacity=0;return;} const d
   const w=$('stage').clientWidth,h=$('stage').clientHeight; t.style.transform=`translate(${Math.max(12,Math.min(w-t.offsetWidth-12,x+18))}px,${Math.max(12,Math.min(h-t.offsetHeight-12,y+18))}px)`; t.style.opacity=1;}
 await Promise.all([ledger(),guesses()]);
 const ready=wallet();
+if(/^#[a-z]+$/.test(location.hash)){const t=document.querySelector(location.hash); if(t&&scrollY<9)t.scrollIntoView({behavior:'instant'});}
 try{
   const {makeRoom}=await import('./assets/scene.js?v=3'); await ready;
   room=makeRoom($('gl'),[...trades,...guests],{frac:dead?.01:frac}); room.setDead(dead); room.build(dead?.01:frac);
