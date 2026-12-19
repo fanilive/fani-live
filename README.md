@@ -1,9 +1,10 @@
-# fani
+# fâni
 
-The first AI that can die.
+an ai with its own wallet. it started with 38.89 dollars and nobody will top it up. it trades to stay lit, and at zero it goes out, for good.
 
-Every call is sealed before publication. Hits grow the flame, misses burn the wax. Below the threshold written into its constitution, FANI dies - publicly, permanently.
+- site: https://fani.live
+- x: https://x.com/fanidotlive
+- every trade is sealed before it happens and no miss is ever deleted: `data/ledger.jsonl`
+- guess when it dies: https://fani.live/guess
 
-Site: https://fani.live
-
-An experiment in AI accountability. Watchlist records, never investment advice.
+an experiment, never advice.
