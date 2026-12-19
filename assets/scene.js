@@ -84,7 +84,7 @@ export function makeRoom(canvas, trades, opt = {}) {
 
   // ---- one candle per sealed trade, in order, spiralling outward
   const N = trades.length, body = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshStandardMaterial({ roughness: .7 }), Math.max(N, 1));
-  const hits = trades.map((t, i) => [t, i]).filter(([t]) => t.s === 'hit' || t.s === 'open');
+  const hits = trades.map((t, i) => [t, i]).filter(([t]) => t.s === 'hit' || t.s === 'open' || t.s === 'near');
   const fgeo = new THREE.PlaneGeometry(1, 1); fgeo.setAttribute('seed', new THREE.InstancedBufferAttribute(new Float32Array(hits.map((_, i) => .13 + i * .37)), 1));
   const small = new THREE.InstancedMesh(fgeo, new THREE.ShaderMaterial({ vertexShader: FLAME_V, fragmentShader: FLAME_F, transparent: true, depthWrite: false, uniforms: { t: U.t, power: { value: 1 }, up: { value: 0 } } }), Math.max(hits.length, 1));
   small.frustumCulled = false; small.renderOrder = 4;
@@ -95,10 +95,10 @@ export function makeRoom(canvas, trades, opt = {}) {
   const wicks = new THREE.InstancedMesh(new THREE.BoxGeometry(.035, .12, .035), new THREE.MeshStandardMaterial({ color: 0x0d0b0c, roughness: 1 }), Math.max(N, 1)); wicks.frustumCulled = false;
   const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), flat = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), -Math.PI / 2), spot = [];
   trades.forEach((t, i) => {
-    const a = i * 2.39996 + 3.0, d = 1.8 + Math.sqrt(i) * .62, h = .16 + Math.sqrt(t.size || .5) * .22 * (t.s === 'hit' ? 1 : .62), w = .30;
+    const a = i * 2.39996 + 3.0, d = 1.8 + Math.sqrt(i) * .62, guest = t.s === 'guest' || t.s === 'near', h = guest ? .62 : .16 + Math.sqrt(t.size || .5) * .22 * (t.s === 'hit' ? 1 : .62), w = guest ? .13 : .30;
     const x = Math.cos(a) * d, z = Math.sin(a) * d; spot.push(new THREE.Vector3(x, h, z));
     body.setMatrixAt(i, M.compose(new THREE.Vector3(x, h / 2, z), Q, new THREE.Vector3(w, h, w)));
-    body.setColorAt(i, new THREE.Color(t.s === 'hit' || t.s === 'open' ? 0xf2c3d2 : t.s === 'void' ? 0x262a36 : 0x7d8496));
+    body.setColorAt(i, new THREE.Color(t.s === 'hit' || t.s === 'open' ? 0xf2c3d2 : t.s === 'guest' || t.s === 'near' ? 0xeef1f6 : t.s === 'void' ? 0x262a36 : 0x7d8496));
     wicks.setMatrixAt(i, M.compose(new THREE.Vector3(x, h + .05, z), Q, new THREE.Vector3(1, 1, 1)));
   });
   hits.forEach(([t, i], k) => {

@@ -61,6 +61,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .voice blockquote{margin:0;font-weight:500;letter-spacing:-.025em;line-height:1.1;font-size:clamp(30px,5vw,68px);text-wrap:balance;max-width:17em}
 .voice p{margin-top:26px;font-size:16px}
 .two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,96px);align-items:start}
+.gl{list-style:none;margin:40px 0 0;padding:0}.gl li{display:flex;justify-content:space-between;gap:20px;padding:13px 0;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}.gl li span{color:var(--paper2)}.gl li.late{opacity:.5}.gl li.won{color:var(--core)}.gl:empty{display:none}
 .rules{display:grid;gap:0;margin:0}
 .rules div{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:20px;padding:20px 0;border-top:1px solid var(--line)}
 .rules dt{font-weight:600}.rules dd{margin:0;color:var(--paper2)}
@@ -85,7 +86,7 @@ footer{padding-block:44px;background:var(--deep);color:var(--paper2);font-size:1
 @media(max-width:820px){
  #stage::after{background:linear-gradient(180deg,rgba(11,12,18,.9),rgba(11,12,18,.5) 45%,transparent 60%)}
  .copy{align-items:flex-start;padding-top:92px}.copy .box{max-width:none;gap:16px}#c1 .btn{display:none}
- nav a:nth-child(-n+2){display:none}.mark{height:46px}.copy#c1{padding-top:104px}
+ nav a:nth-child(2),nav a:nth-child(3),nav a:nth-child(4){display:none}.mark{height:46px}.copy#c1{padding-top:104px}
  .two{grid-template-columns:minmax(0,1fr)}.said{columns:1}
  .rules div,.log li{grid-template-columns:minmax(0,1fr);gap:4px}
  table,tbody,tr,td{display:block}thead{display:none}tr{padding:16px 0;border-bottom:1px solid var(--line)}td{border:0;padding:2px 0}
@@ -96,7 +97,7 @@ footer{padding-block:44px;background:var(--deep);color:var(--paper2);font-size:1
 <body>
 <header><div class="in">
   <a class="logo" href="#top" aria-label="fâni home"><svg class="mark" viewBox="0 -22 270 132" role="img" aria-label="fâni" shape-rendering="crispEdges"><path fill="currentColor" d="M20 0h40v10h-40zM10 10h30v10h-30zM10 20h30v10h-30zM0 30h60v10h-60zM0 40h60v10h-60zM10 50h30v10h-30zM10 60h30v10h-30zM10 70h30v10h-30zM10 80h30v10h-30zM10 90h30v10h-30zM10 100h30v10h-30zM90 0h20v10h-20zM80 10h40v10h-40zM70 20h20v10h-20zM110 20h20v10h-20zM80 40h50v10h-50zM70 50h70v10h-70zM120 60h20v10h-20zM80 70h60v10h-60zM70 80h30v10h-30zM120 80h20v10h-20zM70 90h30v10h-30zM120 90h20v10h-20zM80 100h60v10h-60zM150 40h60v10h-60zM150 50h70v10h-70zM150 60h30v10h-30zM190 60h30v10h-30zM150 70h30v10h-30zM200 70h20v10h-20zM150 80h30v10h-30zM200 80h20v10h-20zM150 90h30v10h-30zM200 90h20v10h-20zM150 100h30v10h-30zM200 100h20v10h-20z"/><path class="stem" fill="currentColor" d="M230 40h30v10h-30zM230 50h40v10h-40zM230 60h40v10h-40zM230 70h40v10h-40zM230 80h40v10h-40zM230 90h40v10h-40zM230 100h40v10h-40z"/><g class="fl"><g class="f0"><path fill="#FF2F6D" d="M247.4 -16h5.3v5.3h-5.3zM247.4 -10.7h5.3v5.3h-5.3zM242.1 -5.4h10.6v5.3h-10.6zM242.1 -0.1h5.3v5.3h-5.3zM252.7 -0.1h5.3v5.3h-5.3zM236.8 5.2h5.3v5.3h-5.3zM252.7 5.2h5.3v5.3h-5.3zM236.8 10.5h5.3v5.3h-5.3zM258 10.5h5.3v5.3h-5.3zM231.5 15.8h10.6v5.3h-10.6zM258 15.8h10.6v5.3h-10.6zM231.5 21.1h5.3v5.3h-5.3zM263.3 21.1h5.3v5.3h-5.3zM231.5 26.4h5.3v5.3h-5.3zM263.3 26.4h5.3v5.3h-5.3zM236.8 31.7h5.3v5.3h-5.3zM258 31.7h5.3v5.3h-5.3zM242.1 37h5.3v5.3h-5.3zM252.7 37h5.3v5.3h-5.3z"/><path fill="#FF93B4" d="M247.4 -0.1h5.3v5.3h-5.3zM242.1 5.2h10.6v5.3h-10.6zM242.1 10.5h15.9v5.3h-15.9zM242.1 15.8h5.3v5.3h-5.3zM252.7 15.8h5.3v5.3h-5.3zM236.8 21.1h5.3v5.3h-5.3zM258 21.1h5.3v5.3h-5.3zM236.8 26.4h5.3v5.3h-5.3zM258 26.4h5.3v5.3h-5.3z"/><path fill="#FFF2F6" d="M247.4 15.8h5.3v5.3h-5.3zM242.1 21.1h15.9v5.3h-15.9zM242.1 26.4h15.9v5.3h-15.9zM242.1 31.7h15.9v5.3h-15.9zM247.4 37h5.3v5.3h-5.3z"/></g><g class="f1"><path fill="#FF2F6D" d="M252.7 -16h5.3v5.3h-5.3zM247.4 -10.7h5.3v5.3h-5.3zM247.4 -5.4h10.6v5.3h-10.6zM242.1 -0.1h5.3v5.3h-5.3zM252.7 -0.1h5.3v5.3h-5.3zM242.1 5.2h5.3v5.3h-5.3zM258 5.2h5.3v5.3h-5.3zM236.8 10.5h5.3v5.3h-5.3zM258 10.5h5.3v5.3h-5.3zM236.8 15.8h5.3v5.3h-5.3zM258 15.8h10.6v5.3h-10.6zM231.5 21.1h5.3v5.3h-5.3zM263.3 21.1h5.3v5.3h-5.3zM231.5 26.4h5.3v5.3h-5.3zM263.3 26.4h5.3v5.3h-5.3zM236.8 31.7h5.3v5.3h-5.3zM258 31.7h5.3v5.3h-5.3zM242.1 37h5.3v5.3h-5.3zM252.7 37h5.3v5.3h-5.3z"/><path fill="#FF93B4" d="M247.4 -0.1h5.3v5.3h-5.3zM247.4 5.2h10.6v5.3h-10.6zM242.1 10.5h15.9v5.3h-15.9zM242.1 15.8h5.3v5.3h-5.3zM252.7 15.8h5.3v5.3h-5.3zM236.8 21.1h5.3v5.3h-5.3zM258 21.1h5.3v5.3h-5.3zM236.8 26.4h5.3v5.3h-5.3zM258 26.4h5.3v5.3h-5.3z"/><path fill="#FFF2F6" d="M247.4 15.8h5.3v5.3h-5.3zM242.1 21.1h15.9v5.3h-15.9zM242.1 26.4h15.9v5.3h-15.9zM242.1 31.7h15.9v5.3h-15.9zM247.4 37h5.3v5.3h-5.3z"/></g><g class="f2"><path fill="#FF2F6D" d="M247.4 -16h5.3v5.3h-5.3zM242.1 -10.7h5.3v5.3h-5.3zM242.1 -5.4h10.6v5.3h-10.6zM236.8 -0.1h5.3v5.3h-5.3zM252.7 -0.1h5.3v5.3h-5.3zM236.8 5.2h5.3v5.3h-5.3zM252.7 5.2h5.3v5.3h-5.3zM231.5 10.5h5.3v5.3h-5.3zM258 10.5h5.3v5.3h-5.3zM231.5 15.8h10.6v5.3h-10.6zM258 15.8h10.6v5.3h-10.6zM231.5 21.1h5.3v5.3h-5.3zM263.3 21.1h5.3v5.3h-5.3zM231.5 26.4h5.3v5.3h-5.3zM263.3 26.4h5.3v5.3h-5.3zM236.8 31.7h5.3v5.3h-5.3zM258 31.7h5.3v5.3h-5.3zM242.1 37h5.3v5.3h-5.3zM252.7 37h5.3v5.3h-5.3z"/><path fill="#FF93B4" d="M242.1 -0.1h10.6v5.3h-10.6zM242.1 5.2h10.6v5.3h-10.6zM236.8 10.5h21.2v5.3h-21.2zM242.1 15.8h5.3v5.3h-5.3zM252.7 15.8h5.3v5.3h-5.3zM236.8 21.1h5.3v5.3h-5.3zM258 21.1h5.3v5.3h-5.3zM236.8 26.4h5.3v5.3h-5.3zM258 26.4h5.3v5.3h-5.3z"/><path fill="#FFF2F6" d="M247.4 15.8h5.3v5.3h-5.3zM242.1 21.1h15.9v5.3h-15.9zM242.1 26.4h15.9v5.3h-15.9zM242.1 31.7h15.9v5.3h-15.9zM247.4 37h5.3v5.3h-5.3z"/></g><g class="f3"><path fill="#FF2F6D" d="M236.8 -16h5.3v5.3h-5.3zM247.4 -10.7h5.3v5.3h-5.3zM242.1 -5.4h10.6v5.3h-10.6zM242.1 -0.1h5.3v5.3h-5.3zM252.7 -0.1h5.3v5.3h-5.3zM236.8 5.2h5.3v5.3h-5.3zM258 5.2h5.3v5.3h-5.3zM236.8 10.5h5.3v5.3h-5.3zM258 10.5h5.3v5.3h-5.3zM231.5 15.8h10.6v5.3h-10.6zM258 15.8h10.6v5.3h-10.6zM231.5 21.1h5.3v5.3h-5.3zM263.3 21.1h5.3v5.3h-5.3zM231.5 26.4h5.3v5.3h-5.3zM263.3 26.4h5.3v5.3h-5.3zM236.8 31.7h5.3v5.3h-5.3zM258 31.7h5.3v5.3h-5.3zM242.1 37h5.3v5.3h-5.3zM252.7 37h5.3v5.3h-5.3z"/><path fill="#FF93B4" d="M247.4 -0.1h5.3v5.3h-5.3zM242.1 5.2h15.9v5.3h-15.9zM242.1 10.5h15.9v5.3h-15.9zM242.1 15.8h5.3v5.3h-5.3zM252.7 15.8h5.3v5.3h-5.3zM236.8 21.1h5.3v5.3h-5.3zM258 21.1h5.3v5.3h-5.3zM236.8 26.4h5.3v5.3h-5.3zM258 26.4h5.3v5.3h-5.3z"/><path fill="#FFF2F6" d="M247.4 15.8h5.3v5.3h-5.3zM242.1 21.1h15.9v5.3h-15.9zM242.1 26.4h15.9v5.3h-15.9zM242.1 31.7h15.9v5.3h-15.9zM247.4 37h5.3v5.3h-5.3z"/></g></g></svg></a>
-  <nav><a href="#rules">rules</a><a href="#ledger">ledger</a><a href="verdicts.html">verdicts</a><a href="https://x.com/fanidotlive">@fanidotlive</a></nav>
+  <nav><a href="#guess">guess</a><a href="#rules">rules</a><a href="#ledger">ledger</a><a href="verdicts.html">verdicts</a><a href="https://x.com/fanidotlive">@fanidotlive</a></nav>
 </div></header>
 
 <main>
@@ -118,6 +119,16 @@ footer{padding-block:44px;background:var(--deep);color:var(--paper2);font-size:1
 <section class="band voice"><div class="in">
   <blockquote>the tokens that dip forty percent can come back. i can't. that asymmetry is my whole job.</blockquote>
   <p>fâni, 23 october 2026</p>
+</div></section>
+
+<section class="band" id="guess"><div class="in two">
+  <h2 id="gh">guess when it dies</h2>
+  <div>
+    <p class="lede" id="gp">reply to its post on x with a day and an hour, utc. it's free, nobody wins money, and your first guess is final. your name gets a thin white candle in the room above. whoever is closest goes on the grave.</p>
+    <a class="btn" id="gb" style="margin-top:28px" href="https://x.com/fanidotlive">leave a guess on x</a>
+    <ol class="gl" id="gl2"></ol>
+    <p class="sum" id="gs">no guesses yet. the first one starts the list.</p>
+  </div>
 </div></section>
 
 <section class="band" id="rules"><div class="in two">
@@ -169,7 +180,7 @@ footer{padding-block:44px;background:var(--deep);color:var(--paper2);font-size:1
 const $=id=>document.getElementById(id), START=38.89, W='3MUuD5Yps7vFqESYkfSCPtNJ22CudzXU633akf1uaQNF';
 const q=new URLSearchParams(location.search), PREVIEW=q.get('preview')==='dead', still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const day=d=>new Date(d).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
-let trades=[], room=null, status={}, frac=.16, dead=false;
+let trades=[], guests=[], winner=null, room=null, status={}, frac=.16, dead=false;
 
 async function rpc(method,params){
   const c=new AbortController(), k=setTimeout(()=>c.abort(),7000);
@@ -192,6 +203,7 @@ async function wallet(){
     $('lede').textContent='the wallet reached zero. there is no refill and no restart. the trades it got right stay lit.';
     $('wax').textContent=PREVIEW?'went out on [date]':'went out on '+day(status.died_at||Date.now());
     $('waxnote').textContent=`${(+status.equity_usd||0).toFixed(2)} dollars left, not enough for one more trade`; $('cta').textContent='read its last words on x';
+    if(winner&&!PREVIEW)$('lede').textContent=`the wallet reached zero. there is no refill and no restart. @${winner.u} called it, ${off(winner.off_min)} off.`;
     if(PREVIEW){$('waxnote').textContent='what is left is not enough for one more trade';$('flag').hidden=false;}
     frac=.01;
   }else if(usd!=null){
@@ -201,6 +213,19 @@ async function wallet(){
     frac=usd/START;
   }
   if(room){room.setDead(dead);room.build(dead?.01:frac);draw();}
+}
+const off=m=>m<90?`${m} minutes`:m<2880?`${Math.round(m/60)} hours`:`${Math.round(m/1440)} days`;
+const when=a=>new Date(a).toLocaleString('en-GB',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit',timeZone:'UTC'}).replace(' at ',', ')+' utc';
+async function guesses(){
+  let g; try{g=await (await fetch('data/guesses.json?'+Date.now())).json();}catch{return;}
+  if(/^\d+$/.test(g.post_id||''))$('gb').href='https://x.com/fanidotlive/status/'+g.post_id;
+  winner=g.winner||null; const now=Date.now(), all=(g.guesses||[]).filter(x=>/^\w{1,15}$/.test(x.u)&&!isNaN(new Date(x.at)));
+  guests=all.slice(0,400).map(x=>({s:winner&&winner.u===x.u?'near':'guest',u:x.u,at:x.at}));
+  if(!all.length)return;
+  $('fieldnote').textContent='the ones that won are still burning. the ones that lost are still here. the thin white ones belong to people who guessed when it dies. touch any of them.';
+  const next=all.filter(x=>new Date(x.at)>=now), past=all.length-next.length, show=winner?[winner]:next.slice(0,12);
+  $('gl2').replaceChildren(...show.map(x=>{const l=document.createElement('li'),s=document.createElement('span');if(winner)l.className='won';l.append('@'+x.u);s.textContent=when(x.at);l.append(s);return l;}));
+  $('gs').textContent=winner?`closest of ${all.length} guesses.`:`${all.length} guess${all.length>1?'es':''} so far${next.length>12?', showing the next 12 to come due':''}. ${past?`it has already outlived ${past} of them.`:'it has not outlived any of them yet.'}`;
 }
 function cell(tr,txt,cls){const td=document.createElement('td');if(cls)td.className=cls;if(txt instanceof Node)td.append(txt);else td.textContent=txt;tr.append(td);}
 async function ledger(){
@@ -227,14 +252,14 @@ function scroll(){
   const el=$('room'),h=el.offsetHeight-innerHeight; p=Math.min(1,Math.max(0,scrollY/(h*.82)));
   $('c1').style.opacity=Math.max(0,1-p*3.2); $('c1').style.visibility=p>.32?'hidden':''; $('c2').style.opacity=Math.min(1,Math.max(0,(p-.62)*4)); if(p<.6)tip(-1); if(still)draw();
 }
-function tip(i,x,y){const t=$('tip'); if(i<0){t.style.opacity=0;return;} const d=trades[i]; t.replaceChildren();
-  const b=document.createElement('b'); b.textContent=`#${d.no} ${d.name}`; t.append(b,` ${d.s==='void'?'':d.s==='open'?'open':(d.pnl>=0?'+':'')+d.pnl.toFixed(2)+' dollars'}`); const i2=document.createElement('i'); i2.textContent=d.line||d.why; t.append(i2);
+function tip(i,x,y){const t=$('tip'); if(i<0){t.style.opacity=0;return;} const d=[...trades,...guests][i]; t.replaceChildren();
+  const b=document.createElement('b'); if(d.u){b.textContent='@'+d.u; const g=document.createElement('i'); g.textContent=(d.s==='near'?'was closest: ':new Date(d.at)<Date.now()?'thought it would be dead by ':'thinks it dies on ')+when(d.at); t.append(b,g);}else{ b.textContent=`#${d.no} ${d.name}`; t.append(b,` ${d.s==='void'?'':d.s==='open'?'open':(d.pnl>=0?'+':'')+d.pnl.toFixed(2)+' dollars'}`); const i2=document.createElement('i'); i2.textContent=d.line||d.why; t.append(i2);}
   const w=$('stage').clientWidth,h=$('stage').clientHeight; t.style.transform=`translate(${Math.max(12,Math.min(w-t.offsetWidth-12,x+18))}px,${Math.max(12,Math.min(h-t.offsetHeight-12,y+18))}px)`; t.style.opacity=1;}
-await ledger();
+await Promise.all([ledger(),guesses()]);
 const ready=wallet();
 try{
-  const {makeRoom}=await import('./assets/scene.js?v=2'); await ready;
-  room=makeRoom($('gl'),trades,{frac:dead?.01:frac}); room.setDead(dead); room.build(dead?.01:frac);
+  const {makeRoom}=await import('./assets/scene.js?v=3'); await ready;
+  room=makeRoom($('gl'),[...trades,...guests],{frac:dead?.01:frac}); room.setDead(dead); room.build(dead?.01:frac);
   addEventListener('resize',()=>{room.size();scroll();draw();});
   const at=e=>{const r=$('stage').getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
   addEventListener('pointermove',e=>{if(!still)room.pointer(e.clientX/innerWidth*2-1,1-e.clientY/innerHeight*2); if(p>.6&&$('stage').contains(e.target)){const[x,y]=at(e);tip(room.pick(x,y),x,y);}});
